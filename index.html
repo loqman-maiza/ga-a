@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaïa — Stylish Coffee & Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --forest-green: #2C5F2D;
+            --sage-green: #87A96B;
+            --mint: #A8C69F;
+            --beige: #F5E6D3;
+            --cream: #FAF7F2;
+            --sand: #E8DCC4;
+            --terracotta: #C17F5A;
+            --olive: #6B8E23;
+            --dark-text: #2C3E2E;
+            --gold-accent: #D4A574;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            padding: 1.5rem 6%;
+            background: rgba(250, 247, 242, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(44, 95, 45, 0.1);
+            box-shadow: 0 2px 20px rgba(44, 95, 45, 0.08);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: var(--forest-green);
+            text-decoration: none;
+            position: relative;
+            font-style: italic;
+        }
+
+        .nav-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--olive);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-brand:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--forest-green);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 1px;
+            background: var(--olive);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-menu a:hover {
+            color: var(--olive);
+        }
+
+        .nav-menu a:hover::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--cream) 50%, var(--mint) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(135, 169, 107, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-30px, 30px) rotate(5deg); }
+            66% { transform: translate(30px, -20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+            color: var(--forest-green);
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--dark-text);
+            opacity: 0.8;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.3rem 4rem;
+            border: 2px solid var(--forest-green);
+            color: var(--forest-green);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+            background: transparent;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--forest-green);
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: var(--cream);
+            border-color: var(--forest-green);
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--olive), transparent);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards, scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes scrollLine {
+            0%, 100% { height: 80px; }
+            50% { height: 60px; }
+        }
+        .showcase {
+            position: relative;
+            padding: 0;
+            z-index: 2;
+            background: var(--sand);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .showcase-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .showcase-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .showcase-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .showcase-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1) contrast(1.05);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(44, 95, 45, 0.85) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .showcase-item:hover .showcase-overlay {
+            opacity: 1;
+        }
+
+        .showcase-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--cream);
+            letter-spacing: 0.1em;
+            font-style: italic;
+        }
+
+        section {
+            position: relative;
+            padding: 10rem 6%;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: var(--forest-green);
+            margin-bottom: 2rem;
+            font-style: italic;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            opacity: 0.7;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .about {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--beige) 100%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--dark-text);
+            opacity: 0.85;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            margin-top: 6rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(44, 95, 45, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(180deg, rgba(135, 169, 107, 0.12), transparent);
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(107, 142, 35, 0.4);
+            box-shadow: 0 10px 30px rgba(44, 95, 45, 0.15);
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            filter: grayscale(20%);
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--forest-green);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            opacity: 0.7;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: linear-gradient(180deg, var(--beige) 0%, var(--sand) 100%);
+        }
+
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-category {
+            margin-bottom: 8rem;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--forest-green);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .category-divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--olive), transparent);
+            margin: 2rem auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .menu-item {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(44, 95, 45, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(44, 95, 45, 0.08);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135, 169, 107, 0.08), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-item:hover {
+            border-color: rgba(107, 142, 35, 0.5);
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(44, 95, 45, 0.15);
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+            gap: 1rem;
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--forest-green);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            color: var(--terracotta);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            opacity: 0.75;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .location {
+            background: linear-gradient(180deg, var(--sand) 0%, var(--cream) 100%);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid rgba(44, 95, 45, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .location-card:hover {
+            border-top-color: var(--olive);
+            transform: translateY(-5px);
+        }
+
+        .location-icon {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .location-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--forest-green);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .location-text {
+            font-size: 1rem;
+            color: var(--dark-text);
+            opacity: 0.8;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .location-text a {
+            color: var(--olive);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+            font-weight: 400;
+        }
+
+        .location-text a:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--forest-green);
+            padding: 5rem 6% 3rem;
+            border-top: 1px solid rgba(135, 169, 107, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--cream);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-link {
+            font-size: 1.8rem;
+            color: var(--cream);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .social-link:hover {
+            color: var(--mint);
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .footer-divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--mint), transparent);
+            margin: 2.5rem auto;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--cream);
+            opacity: 0.6;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        @media (max-width: 1200px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .showcase-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .features-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nav-menu {
+                gap: 2rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.75rem;
+            }
+
+            section {
+                padding: 6rem 5%;
+            }
+            
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav id="nav">
+        <a href="#home" class="nav-brand">Gaïa</a>
+        <ul class="nav-menu">
+            <li><a href="#about">Découvrir</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#location">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-subtitle">Djerba — Zone Touristique</div>
+            <h1 class="hero-title">Gaïa</h1>
+            <div class="hero-tagline">Stylish Coffee & Food</div>
+            <a href="#menu" class="hero-cta">Explorer le Menu</a>
+        </div>
+        <div class="scroll-down"></div>
+    </section>
+
+    <section class="showcase">
+        <div class="showcase-grid">
+            <div class="showcase-item">
+                <img src="gaia-image-1.png" alt="Restaurant Gaïa Djerba">
+                <div class="showcase-overlay">
+                    <span class="showcase-label">Notre Restaurant</span>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <img src="gaia-image-2.png" alt="Desserts Gaïa">
+                <div class="showcase-overlay">
+                    <span class="showcase-label">Nos Desserts</span>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <img src="gaia-image-3.png" alt="Pâtisserie Gaïa">
+                <div class="showcase-overlay">
+                    <span class="showcase-label">Pâtisserie Artisanale</span>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <img src="gaia-image-4.png" alt="Gâteaux Gaïa">
+                <div class="showcase-overlay">
+                    <span class="showcase-label">Créations Sucrées</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <div class="section-label">Notre Histoire</div>
+            <h2 class="section-title">L'Art de la Gastronomie</h2>
+            <p class="section-subtitle">
+                Une expérience culinaire où chaque détail compte
+            </p>
+        </div>
+
+        <div class="about-content">
+            <p class="about-text reveal">
+                Gaïa Stylish Coffee & Food incarne l'excellence gastronomique au cœur de Djerba. Notre établissement allie raffinement méditerranéen et élégance contemporaine, créant une atmosphère où chaque moment devient mémorable.
+            </p>
+            <p class="about-text reveal">
+                Du café soigneusement sélectionné aux plats signature préparés avec des ingrédients locaux d'exception, notamment le Moringa bio de Djerba, nous célébrons l'art du bien-manger dans un cadre sophistiqué.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">☕</div>
+                <h3 class="feature-title">Café d'Exception</h3>
+                <p class="feature-desc">Sélection premium de cafés artisanaux, préparés avec expertise et passion</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🍽</div>
+                <h3 class="feature-title">Cuisine Raffinée</h3>
+                <p class="feature-desc">Plats méditerranéens et italiens créés avec des ingrédients d'excellence</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title">Ambiance Élégante</h3>
+                <p class="feature-desc">Un cadre stylé où confort et sophistication se rencontrent</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <div class="section-header reveal">
+            <div class="section-label">Notre Carte</div>
+            <h2 class="section-title">Menu Gastronomique</h2>
+            <p class="section-subtitle">
+                Des saveurs authentiques sublimées par notre savoir-faire
+            </p>
+        </div>
+
+        <div class="menu-container">
+            <div class="menu-category">
+                <div class="category-header reveal">
+                    <h3 class="category-title">Petits-Déjeuners Signature</h3>
+                    <div class="category-divider"></div>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Petit-Déjeuner Gaïa</h4>
+                        </div>
+                        <p class="item-desc">Boisson chaude au choix, Morin' Gaïa (Moringa bio, banane & datte), cake artisanal, pain céréales, beurre fermier, confiture maison, miel & ricotta crémeuse, bsissa traditionnelle, granola bowl aux fruits frais, omelette nature, sélection de fromages & charcuterie fine, sticks de légumes croquants, salade de fruits de saison, salade Caprese, eau minérale 0.5L</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Petit-Déjeuner Anglais</h4>
+                        </div>
+                        <p class="item-desc">Boisson chaude premium, jus pressé à froid, muffin artisanal aux fruits rouges, beurre, confitures, miel & ricotta, œuf au plat et bacon de bœuf, haricots rouges mijotés à la tomate et saucisses grillées, tomates rôties à l'origan, champignons et saucisses sautés à l'ail, eau minérale 0.5L</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Petit-Déjeuner Tunisien</h4>
+                        </div>
+                        <p class="item-desc">Boisson chaude traditionnelle, jus frais du jour, viennoiserie au choix (croissant, pain au chocolat ou cake maison), pain Mlawi artisanal, beurre fermier, confiture, miel & ricotta, bsissa authentique, yaourt fermier, granola & miel de Djerba, pancake aux dattes moelleuses</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Granola Bowl Premium</h4>
+                        </div>
+                        <p class="item-desc">Yaourt nature onctueux, granola maison croustillant, fruits frais de saison, miel artisanal de Djerba</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-header reveal">
+                    <h3 class="category-title">Plats Signature</h3>
+                    <div class="category-divider"></div>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Chicken Pesto Pasta</h4>
+                        </div>
+                        <p class="item-desc">Pâtes fraîches au poulet tendre, pesto basilic fait maison, parmesan râpé et pignons de pin torréfiés — un classique revisité avec excellence</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Shrimp Pad Thai</h4>
+                        </div>
+                        <p class="item-desc">Pad Thai authentique aux crevettes fraîches, équilibre parfait de saveurs sucrées, acidulées et légèrement épicées, cacahuètes concassées</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Salmon Avocado Croissant</h4>
+                        </div>
+                        <p class="item-desc">Croissant artisanal garni de saumon fumé premium et avocat crémeux, accompagné d'une salade de saison croquante</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Burgers Gaïa Premium</h4>
+                        </div>
+                        <p class="item-desc">Nos burgers signature préparés avec des ingrédients sélectionnés, pain brioche maison, viande de qualité supérieure, servis avec frites artisanales</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-header reveal">
+                    <h3 class="category-title">Salades & Fraîcheur</h3>
+                    <div class="category-divider"></div>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Salade Caprese Authentique</h4>
+                        </div>
+                        <p class="item-desc">Mozzarella di Bufala crémeuse, tomates anciennes mûries au soleil, basilic frais, huile d'olive extra vierge, réduction balsamique</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Salades de Saison</h4>
+                        </div>
+                        <p class="item-desc">Compositions fraîches créées quotidiennement avec les meilleurs produits locaux et de saison</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-header reveal">
+                    <h3 class="category-title">Boissons & Douceurs</h3>
+                    <div class="category-divider"></div>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Café Specialty</h4>
+                        </div>
+                        <p class="item-desc">Expresso parfait, cappuccino velouté, café crème — du vrai café artisanal, jamais d'instantané</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Frappuccino Speculoos</h4>
+                        </div>
+                        <p class="item-desc">Notre création signature : café glacé onctueux, notes de speculoos caramélisé, chantilly légère</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Smoothies & Jus Pressés</h4>
+                        </div>
+                        <p class="item-desc">Smoothies vitaminés et jus de fruits frais pressés à la commande</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Tiramisu Nutella</h4>
+                        </div>
+                        <p class="item-desc">Notre interprétation du classique italien avec une touche gourmande de Nutella, biscuits imbibés de café, mascarpone aérien</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Thé à la Menthe Premium</h4>
+                        </div>
+                        <p class="item-desc">Le meilleur thé à la menthe de Djerba — préparé selon la tradition avec feuilles de menthe fraîche</p>
+                    </div>
+                    <div class="menu-item reveal">
+                        <div class="item-header">
+                            <h4 class="item-name">Café Sable Traditionnel</h4>
+                        </div>
+                        <p class="item-desc">Café rituellement cuit sur sable brûlant, accompagné de datte farcie au praliné noisette-pistache enrobée de chocolat belge, Kounafa croustillante et Mhancha traditionnelle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="location">
+        <div class="section-header reveal">
+            <div class="section-label">Nous Trouver</div>
+            <h2 class="section-title">Visitez-Nous</h2>
+            <p class="section-subtitle">
+                Au cœur de la zone touristique de Djerba Midoun
+            </p>
+        </div>
+
+        <div class="location-grid">
+            <div class="location-card reveal">
+                <div class="location-icon">📍</div>
+                <h3 class="location-heading">Adresse</h3>
+                <p class="location-text">
+                    Rond Point Rendez-Vous<br>
+                    Zone Touristique<br>
+                    Midoun, Djerba 4116<br>
+                    Tunisie
+                </p>
+            </div>
+            <div class="location-card reveal">
+                <div class="location-icon">🕐</div>
+                <h3 class="location-heading">Horaires</h3>
+                <p class="location-text">
+                    Ouvert tous les jours<br>
+                    9h00 — 1h30<br><br>
+                    Service continu
+                </p>
+            </div>
+            <div class="location-card reveal">
+                <div class="location-icon">📞</div>
+                <h3 class="location-heading">Réservations</h3>
+                <p class="location-text">
+                    <a href="tel:+21620429914">+216 20 429 914</a><br>
+                    <a href="tel:+21623842342">+216 23 842 342</a><br><br>
+                    Cartes de crédit acceptées<br>
+                    Terrasse disponible<br>
+                    Service à emporter
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Gaïa</div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=100083139110573" target="_blank" class="social-link" title="Facebook">📘</a>
+                <a href="https://www.instagram.com/gaia_stylish_fd/" target="_blank" class="social-link" title="Instagram">📷</a>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">© 2026 Gaïa Stylish Coffee & Food — Djerba, Tunisie</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const showcaseItems = document.querySelectorAll('.showcase-item');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = windowHeight * 0.85;
+                
+                if (elementTop < revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+            
+            showcaseItems.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = windowHeight * 0.85;
+                
+                if (elementTop < revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>
